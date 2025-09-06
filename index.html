@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thamra Tech - تقرير خبير: أهمية الزراعة العمودية ودورها للمهندس الزراعي في الحقل</title>
+    
+    <!-- مكتبات خارجية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary-color: #8bc34a;
+            --accent-color: #ff9800;
+            --text-color: #333;
+            --light-bg: #f5f9f5;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+        
+        /* الخلفية ثلاثية الأبعاد */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 15px;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.2; }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo i {
+            font-size: 48px;
+            color: var(--secondary-color);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* قائمة التنقل */
+        nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-tab:hover {
+            background: var(--primary-light);
+            color: var(--white);
+        }
+        
+        .nav-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* بطاقة المحتوى */
+        .content-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* صفحة المحتوى */
+        .content-page {
+            display: none;
+        }
+        
+        .content-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* تصميم المحتوى */
+        .chapter {
+            margin-bottom: 40px;
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+            padding-right: 20px;
+        }
+        
+        .subsection-title {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background: rgba(139, 195, 74, 0.2);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .practical-value {
+            background: var(--light-bg);
+            border-right: 4px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        
+        .practical-value-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* الجداول */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .custom-table th, .custom-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .custom-table th {
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .custom-table tr:nth-child(even) {
+            background: rgba(245, 249, 245, 0.5);
+        }
+        
+        /* القوائم */
+        .custom-list {
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .custom-list li {
+            position: relative;
+            padding: 8px 0 8px 25px;
+            margin-bottom: 8px;
+        }
+        
+        .custom-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -30px;
+            color: var(--secondary-color);
+        }
+        
+        .numbered-list {
+            counter-reset: item;
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .numbered-list li {
+            position: relative;
+            padding: 8px 0 8px 40px;
+            margin-bottom: 8px;
+            counter-increment: item;
+        }
+        
+        .numbered-list li::before {
+            content: counter(item);
+            position: absolute;
+            right: -40px;
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* البطاقات التفاعلية */
+        .interactive-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .interactive-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-content {
+            color: var(--text-color);
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الأكورديون */
+        .accordion {
+            margin-bottom: 20px;
+        }
+        
+        .accordion-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background: var(--primary-color);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .accordion-header:hover {
+            background: var(--primary-dark);
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+        }
+        
+        .accordion-body {
+            padding: 20px;
+        }
+        
+        /* الإحصائيات التفاعلية */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الرسم البياني */
+        .chart-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+            height: 400px;
+        }
+        
+        /* زر البدء */
+        .start-btn {
+            display: block;
+            width: 250px;
+            margin: 40px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            text-align: center;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+        
+        /* صفحة الاختبار */
+        .quiz-container {
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.1);
+        }
+        
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .nav-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn {
+            background: var(--accent-color);
+            margin: 30px auto;
+            display: block;
+        }
+        
+        .submit-btn:hover {
+            background: #e68900;
+        }
+        
+        /* صفحة النتائج */
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .results-header {
+            margin-bottom: 30px;
+        }
+        
+        .results-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score.pass {
+            color: var(--primary-color);
+        }
+        
+        .score.fail {
+            color: #e53935;
+        }
+        
+        .results-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .result-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .result-value.correct {
+            color: var(--primary-color);
+        }
+        
+        .result-value.incorrect {
+            color: #e53935;
+        }
+        
+        .result-label {
+            color: #666;
+        }
+        
+        .review-container {
+            margin-top: 40px;
+            text-align: right;
+        }
+        
+        .review-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .review-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .review-options {
+            margin-bottom: 15px;
+        }
+        
+        .review-option {
+            padding: 8px 15px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+        
+        .review-option.user-answer {
+            background: rgba(229, 57, 53, 0.1);
+            border-right: 3px solid #e53935;
+        }
+        
+        .review-option.correct-answer {
+            background: rgba(46, 125, 50, 0.1);
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .review-explanation {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .restart-btn {
+            margin-top: 30px;
+            background: var(--primary-color);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+            }
+            
+            .progress-container {
+                width: 100%;
+            }
+            
+            .results-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .custom-table {
+                font-size: 0.9rem;
+            }
+            
+            .custom-table th, .custom-table td {
+                padding: 10px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+        }
+        
+        /* تأثيرات الحركة */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        /* تأثيرات ثلاثية الأبعاد للبطاقات */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(5deg);
+        }
+        
+        /* زر التمرير للأعلى */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* الأيقونات المتحركة */
+        .animated-icon {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+                                .articles:hover{
+            color: #e0e0e0;
+        }
+        .articles a:hover{
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية ثلاثية الأبعاد -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="card-3d">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Thamra Tech</h1>
+            </div>
+            <p style="text-align: center !important;" class="subtitle">تقرير خبير: أهمية الزراعة العمودية ودورها للمهندس الزراعي في الحقل</p>
+            <p style="text-align: center !important; font-weight: bold;" class="subtitle">Made By Ahmed Tawheed</p>
+
+        </header>
+        
+        <!-- قائمة التنقل -->
+        <nav>
+            <div class="nav-tab active" onclick="showPage('home')">
+                <i class="fas fa-home"></i> الرئيسية
+            </div>
+            <div class="nav-tab" onclick="showPage('content')">
+                <i class="fas fa-book"></i> المحتوى العلمي
+            </div>
+            <div class="nav-tab" onclick="showPage('quiz')">
+                <i class="fas fa-question-circle"></i> الاختبار
+            </div>
+                <div style="text-decoration: none; color: #005005; transition: 0.3s linear;" class="nav-tab articles">
+              <a style="text-decoration: none; color: #84ff00; transition: 0.3s linear;" href="https://ahmadtawheed.github.io/Library-of-agricultural-articles-thamra/"> <i class="fas fa-paperclip"></i> مقالات </a> 
+            </div>
+        </nav>
+        
+        <!-- الصفحة الرئيسية -->
+        <div id="home-page" class="content-page active">
+            <div class="content-card fade-in">
+                <h2>مرحباً بك في منصة Thamra Tech</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    يواجه القطاع الزراعي العالمي تحديات غير مسبوقة تضع الأمن الغذائي تحت ضغط متزايد. تشمل هذه التحديات شح الموارد المائية، وتقلص الأراضي الزراعية الصالحة للاستخدام، والآثار المدمرة للتغيرات المناخية مثل الجفاف والفيضانات التي تهدد المحاصيل. في هذا السياق، تبرز الزراعة العمودية كاستجابة ثورية ومستدامة لهذه التحديات، مقدمةً حلاً مبتكرًا لإنتاج الغذاء بكفاءة عالية.
+                </p>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    يعتمد هذا النهج على تحقيق أقصى استفادة ممكنة من الموارد المتاحة، وتهدف إلى ضمان إمدادات غذائية موثوقة ومستقرة للأجيال القادمة. يتيح هذا التوجه إمكانية تحويل المستودعات المهجورة أو أسطح المباني في المناطق الحضرية إلى مزارع منتجة.
+                </p>
+                
+                <!-- الإحصائيات التفاعلية -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tint"></i></div>
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">توفير في استهلاك المياه مقارنة بالزراعة التقليدية</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-seedling"></i></div>
+                        <div class="stat-value">18x</div>
+                        <div class="stat-label">زيادة في إنتاجية المحاصيل لكل متر مربع</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-building"></i></div>
+                        <div class="stat-value">CEA</div>
+                        <div class="stat-label">الزراعة البيئية الخاضعة للرقابة</div>
+                    </div>
+                </div>
+                
+                <!-- الرسم البياني -->
+                <div class="chart-container">
+                    <canvas id="verticalFarmingChart"></canvas>
+                </div>
+                
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">ماذا نقدم في منصة Thamra Tech؟</h3>
+                    <ul class="custom-list">
+                        <li>المفاهيم الأساسية والأهمية الاستراتيجية للزراعة العمودية</li>
+                        <li>التقنيات والمكونات التشغيلية للزراعة العمودية</li>
+                        <li>التطبيق العملي للمهندس الزراعي في الزراعة العمودية</li>
+                        <li>التحديات والفرص في مجال الزراعة العمودية</li>
+                        <li>دراسات الجدوى والتوصيات للمهندسين الزراعيين</li>
+                    </ul>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
+                    <button class="start-btn" onclick="showPage('content')">
+                        <i class="fas fa-book-open"></i> استعراض المحتوى
+                    </button>
+                    <button class="start-btn" onclick="showPage('quiz')">
+                        <i class="fas fa-play"></i> بدء الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة المحتوى العلمي -->
+        <div id="content-page" class="content-page">
+            <!-- الجزء الأول: المفاهيم الأساسية والأهمية الاستراتيجية -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-book-open"></i> الجزء الأول: المفاهيم الأساسية والأهمية الاستراتيجية
+                </h2>
+                
+                <!-- 1.1. مقدمة: ثورة في عالم الزراعة -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-microscope"></i> 1.1. مقدمة: ثورة في عالم الزراعة
+                    </h3>
+                    
+                    <p>
+                        يواجه القطاع الزراعي العالمي تحديات غير مسبوقة تضع الأمن الغذائي تحت ضغط متزايد. تشمل هذه التحديات شح الموارد المائية، وتقلص الأراضي الزراعية الصالحة للاستخدام، والآثار المدمرة للتغيرات المناخية مثل الجفاف والفيضانات التي تهدد المحاصيل. في هذا السياق، تبرز الزراعة العمودية كاستجابة ثورية ومستدامة لهذه التحديات، مقدمةً حلاً مبتكرًا لإنتاج الغذاء بكفاءة عالية.
+                    </p>
+                    
+                    <p>
+                        تعتمد هذه المنهجية على تحقيق أقصى استفادة ممكنة من الموارد المتاحة، وتهدف إلى ضمان إمدادات غذائية موثوقة ومستقرة للأجيال القادمة.
+                    </p>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> أهمية الزراعة العمودية
+                        </div>
+                        <p>
+                            تتيح الزراعة العمودية إمكانية تحويل المساحات غير المستغلة في المناطق الحضرية إلى مناطق إنتاجية، مما يقلل من الحاجة إلى نقل المنتجات الزراعية لمسافات طويلة ويساهم في توفير الطاقة وتقليل الانبعاثات الكربونية.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 1.2. ما هي الزراعة العمودية؟ (الزراعة الرأسية) -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-building"></i> 1.2. ما هي الزراعة العمودية؟ (الزراعة الرأسية)
+                    </h3>
+                    
+                    <p>
+                        تُعرف الزراعة العمودية بأنها ممارسة زراعة المحاصيل في طبقات مكدسة رأسيًا، غالبًا داخل بيئات مغلقة أو هياكل مصممة خصيصًا لهذا الغرض. لا تقتصر هذه التقنية على التراص العمودي فحسب، بل تعتمد بشكل أساسي على ما يُعرف بـ "الزراعة البيئية الخاضعة للرقابة" (CEA)، والتي تدمج مجموعة من التقنيات الهندسية والزراعية المتقدمة لتهيئة الظروف المثلى لنمو النبات.
+                    </p>
+                    
+                    <p>
+                        علاوة على ذلك، تعتمد الزراعة العمودية على أنظمة لا تستخدم التربة التقليدية، مثل الزراعة المائية (Hydroponics)، والزراعة الهوائية (Aeroponics)، والأكوابونيك (Aquaponics).
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>الفرق بين الزراعة العمودية والتقليدية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        يتمثل الاختلاف الجوهري بين الزراعة العمودية والزراعة التقليدية في استغلال المساحة. فبينما تتطلب الزراعة التقليدية مساحات أفقية شاسعة، تستغل الزراعة العمودية المساحة الرأسية، مما يمكن من إنتاج محصول أكبر بكثير لكل متر مربع. هذا التوجه يتيح إمكانية تحويل المستودعات المهجورة أو أسطح المباني في المناطق الحضرية إلى مزارع منتجة.
+                                    </p>
+                                    <p>
+                                        من أهم المزايا التي تقدمها هذه التقنية هو التوفير الهائل في استهلاك المياه، حيث تشير الدراسات إلى أنها توفر ما يصل إلى 95% من المياه مقارنة بالزراعة التقليدية في الحقول المفتوحة، بفضل أنظمة التدوير المغلقة التي تمنع الهدر.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 1.3. أهمية الزراعة العمودية ودورها للمهندس الزراعي في الحقل -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user-graduate"></i> 1.3. أهمية الزراعة العمودية ودورها للمهندس الزراعي في الحقل
+                    </h3>
+                    
+                    <p>
+                        إن التحول نحو الزراعة العمودية لا يمثل مجرد تغيير في الأداة الزراعية، بل هو تغيير جوهري في طبيعة مهنة المهندس الزراعي. فبدلاً من أن يكون دوره مقتصرًا على مراقبة الظروف الطبيعية المتقلبة مثل الطقس وجودة التربة، يصبح المهندس في هذا المجال "مهندس أنظمة" يتحكم بشكل دقيق في كل متغير حيوي يؤثر على نمو النبات. هذا التحول الجذري يمنحه سيطرة غير مسبوقة على العملية الإنتاجية، مما يزيد من فرص نجاح المحصول ويقلل من المخاطر المرتبطة بالعوامل الخارجية.
+                    </p>
+                    
+                    <p>
+                        تفتح الزراعة العمودية آفاقًا جديدة للمهندس الزراعي، مما يسمح له بتحقيق كفاءة وإنتاجية أعلى بكثير. يمكن للمهندس تحقيق غلات محصولية تزيد بـ 18 مرة عن الزراعة التقليدية لمحصول مثل الخس، مع إمكانية إنتاج المحاصيل على مدار العام دون التأثر بالمواسم أو الظروف الجوية القاسية. كما أن البيئة المغلقة للمزرعة تقلل بشكل كبير من مخاطر تفشي الآفات والأمراض، مما يقلل الحاجة إلى استخدام المبيدات الحشرية.
+                    </p>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> دور المهندس الزراعي في الزراعة العمودية
+                        </div>
+                        <p>
+                            في هذا النموذج الجديد، يصبح النجاح مرتبطًا بقدرة المهندس على تصميم الأنظمة المعقدة، ومراقبتها بشكل مستمر، وتحسينها استنادًا إلى البيانات. وهذا يتطلب منه إتقان مبادئ الهندسة وعلوم البيانات، واستخدام التقنيات المتقدمة مثل الأتمتة والذكاء الاصطناعي لتحسين الكفاءة والإنتاجية. لم يعد دور المهندس يقتصر على الممارسات التقليدية، بل أصبح متخصصًا في إدارة نظام بيئي صناعي معقد يتطلب خبرة تقنية وبيولوجية دقيقة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الجزء الثاني: التقنيات والمكونات التشغيلية -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-cogs"></i> الجزء الثاني: التقنيات والمكونات التشغيلية
+                </h2>
+                
+                <!-- 2.1. تقنيات الزراعة العمودية الرئيسية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-seedling"></i> 2.1. تقنيات الزراعة العمودية الرئيسية
+                    </h3>
+                    
+                    <!-- 2.1.1. الزراعة المائية (Hydroponics) -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">2.1.1. الزراعة المائية (Hydroponics)</h4>
+                        
+                        <p>
+                            تُعد الزراعة المائية من أكثر تقنيات الزراعة العمودية شيوعًا، وتعتمد على زراعة النباتات في محلول مائي غني بالعناصر الغذائية بدلاً من التربة. في هذا النظام، تُوضع النباتات في أحواض أو أنابيب تسمح لجذورها بالوصول المباشر إلى المحلول المغذي.
+                        </p>
+                        
+                        <p>
+                            تكمن حساسية هذا النظام في ضرورة التحكم الدقيق في المحلول المغذي. يتكون المحلول من الأملاح والعناصر الغذائية الكبرى مثل النيتروجين (N)، والفوسفور (P)، والبوتاسيوم (K)، بالإضافة إلى العناصر الصغرى اللازمة لنمو النبات. يجب على المهندس الزراعي مراقبة متغيرين أساسيين بدقة:
+                        </p>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>الرقم الهيدروجيني (pH)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            يجب أن يتراوح مستوى الحموضة بين 5.5 و 6.8 لضمان امتصاص النبات للعناصر الغذائية بشكل مثالي. أي انحراف عن هذا النطاق قد يؤدي إلى تلف الجذور أو ترسيب العناصر على شكل أملاح غير ذائبة، مما يمنع النبات من الاستفادة منها.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>الموصلية الكهربائية (EC)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            يقيس هذا المؤشر تركيز الأملاح الذائبة في المحلول. تُستخدم أجهزة متخصصة لقياسه، وكلما زادت قيمة EC، زاد تركيز العناصر الغذائية في المحلول. يجب معايرة المحلول باستمرار لضمان توفر العناصر الكافية دون أن يؤدي تركيزها المفرط إلى إجهاد النبات أو حرقه.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="practical-value">
+                            <div class="practical-value-title">
+                                <i class="fas fa-exclamation-triangle"></i> تحذير
+                            </div>
+                            <p>
+                                في الزراعة المائية، يقع على عاتق المهندس مسؤولية تزويد النبات بكل ما يحتاجه بدقة متناهية. لا يمكنه الاعتماد على الخصائص العازلة للتربة، مما يجعله خبيرًا في كيمياء النباتات. أي خطأ بسيط في معايرة المحلول يمكن أن يؤدي إلى فشل المحصول بالكامل، مما يؤكد أهمية المعرفة العميقة واليقظة المستمرة.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2.1.2. الزراعة الهوائية (Aeroponics) أو الضبابية -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">2.1.2. الزراعة الهوائية (Aeroponics) أو الضبابية</h4>
+                        
+                        <p>
+                            تعتبر الزراعة الهوائية من أكثر التقنيات ابتكارًا وكفاءة في الزراعة الحديثة. في هذا النظام، تُعلق جذور النباتات في الهواء أو بيئة ضبابية، وتُرش بشكل دوري برذاذ دقيق غني بالمغذيات.
+                        </p>
+                        
+                        <p>
+                            تتفوق هذه التقنية بشكل ملحوظ في كفاءة استخدام الموارد، حيث يمكن أن تحقق توفيرًا في استهلاك المياه يصل إلى 98%، وفي الأسمدة إلى أكثر من 95% مقارنة بالزراعة في التربة. يسمح هذا النظام لجذور النباتات بالحصول على كمية كافية من الأكسجين، مما يعزز النمو السريع ويحقق عائدًا أعلى قد يتراوح بين 5 إلى 10 أضعاف الإنتاج التقليدي.
+                        </p>
+                        
+                        <div class="practical-value">
+                            <div class="practical-value-title">
+                                <i class="fas fa-lightbulb"></i> نصيحة عملية
+                            </div>
+                            <p>
+                                إن التحكم الدقيق في درجة الحرارة والرطوبة وتكوين المحلول المغذي ضروري لنجاح هذه الطريقة. يعتمد نجاح الزراعة الهوائية بشكل كبير على دقة أنظمة الرش والتحكم في البيئة المحيطة بالجذور، مما يتطلب من المهندس الزراعي خبرة عالية في إدارة الأنظمة الآلية والتحكم في البيئة.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2.1.3. الزراعة مع سمك السلور (Aquaponics) -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">2.1.3. الزراعة مع سمك السلور (Aquaponics)</h4>
+                        
+                        <p>
+                            تُعرف الأكوابونيك بأنها نظام تكافلي يدمج بين تربية الأحياء المائية (استزراع الأسماك) والزراعة المائية في بيئة مغلقة. يقوم هذا النظام على مبدأ بسيط وفعال: تُستخدم فضلات الأسماك الغنية بالنيتروجين كسماد طبيعي للنباتات، وفي المقابل، تقوم النباتات بتصفية وتنقية المياه للأسماك، مما يخلق نظامًا بيئيًا مستدامًا ومكتفيًا ذاتيًا.
+                        </p>
+                        
+                        <p>
+                            يُعتبر سمك السلور خيارًا ممتازًا لهذه الأنظمة نظرًا لقدرته العالية على التكيف، ونموه السريع، وقدرته على تحمل نطاق واسع من درجات حرارة المياه. يضيف هذا النظام طبقة من التعقيد البيولوجي، حيث يعتمد نجاحه على فهم دقيق للتوازن بين حياة الأسماك ونمو النباتات.
+                        </p>
+                        
+                        <div class="practical-value">
+                            <div class="practical-value-title">
+                                <i class="fas fa-lightbulb"></i> نصيحة عملية
+                            </div>
+                            <p>
+                                لذا، يتطلب من المهندس أن يكون خبيرًا في إدارة الصحة البيولوجية لمكونات النظام، حيث أن أي اضطراب في صحة الأسماك قد يؤثر مباشرة على توفر المغذيات للنباتات، والعكس صحيح. يصبح دور المهندس ليس فقط هندسيًا، بل بيولوجيًا أيضًا.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2.2. الزراعة البيئية الخاضعة للرقابة (CEA) -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-thermometer-half"></i> 2.2. الزراعة البيئية الخاضعة للرقابة (CEA)
+                    </h3>
+                    
+                    <p>
+                        تُعتبر الزراعة البيئية الخاضعة للرقابة المظلة الشاملة التي تندرج تحتها جميع تقنيات الزراعة العمودية. هي منهجية تعتمد على التكنولوجيا لضبط ومراقبة جميع المتغيرات البيئية المؤثرة على نمو النبات، مثل درجة الحرارة، الرطوبة، مستويات ثاني أكسيد الكربون، والإضاءة.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>أنظمة الإضاءة</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تُعد الإضاءة من أهم مكونات الزراعة العمودية نظرًا لغياب ضوء الشمس الطبيعي. تُعتبر مصابيح LED الخيار الأمثل لهذا النوع من الزراعة لكفاءتها العالية في استخدام الطاقة، وعمرها الطويل، وانبعاثها الحراري المنخفض.
+                                    </p>
+                                    <p>
+                                        الأهم من ذلك، يمكن تخصيص الطيف الضوئي لمصابيح LED ليتناسب مع احتياجات كل نبات ومرحلة نمو، مما يمنح المهندس القدرة على تحسين عملية التمثيل الضوئي. على سبيل المثال، يُستخدم الطيف الأزرق لتعزيز النمو الخضري، بينما يُستخدم الطيف الأحمر لتحفيز الإزهار وتكوين الثمار.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>التحكم في المناخ</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        يُعتبر التحكم في المناخ ضرورة حتمية في الزراعة العمودية. تلعب أنظمة التدفئة والتهوية وتكييف الهواء (HVAC) دورًا حاسمًا في الحفاظ على درجة حرارة ورطوبة مثالية. كما تُستخدم مولدات ثاني أكسيد الكربون لزيادة تركيز هذا الغاز، مما يعزز من كفاءة عملية التمثيل الضوئي للنباتات.
+                                    </p>
+                                    <p>
+                                        تُعتبر هذه الأنظمة من أعلى التكاليف التشغيلية للمزارع العمودية، مما يجعل الاستثمار في أنظمة فعالة في استخدام الطاقة أمرًا حاسمًا لضمان الربحية على المدى الطويل. يجب على المهندس أن يوازن باستمرار بين التكلفة الأولية للجهاز وفوائده المستقبلية في خفض فواتير الكهرباء الباهظة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الجزء الثالث: التطبيق العملي للمهندس الزراعي -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-tools"></i> الجزء الثالث: التطبيق العملي للمهندس الزراعي
+                </h2>
+                
+                <!-- 3.1. كيفية عمل الزراعة العمودية بالتفصيل: دليل تفاعلي -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-clipboard-list"></i> 3.1. كيفية عمل الزراعة العمودية بالتفصيل: دليل تفاعلي
+                    </h3>
+                    
+                    <p>
+                        يُعد التخطيط الدقيق الخطوة الأولى والأهم في أي مشروع زراعة عمودية. يجب على المهندس تحديد الموقع المناسب (مثل مستودع، أو حاوية شحن، أو حتى سطح مبنى)، ثم اختيار المحاصيل الملائمة (يُوصى بالبدء بالخضروات الورقية سريعة النمو مثل الخس والسبانخ والأعشاب).
+                    </p>
+                    
+                    <p>
+                        بعد ذلك، يتم اختيار النظام الأنسب بناءً على نوع المحصول والميزانية المتاحة، مع الاختيار بين أنظمة الرفوف، أو الأنابيب الرأسية، أو الأحواض المتنقلة. يتطلب تجميع المكونات الأساسية اتباع دليل خطوة بخطوة لتركيب الرفوف، ونظام الري الآلي، وأجهزة الإضاءة، وأنظمة التحكم في المناخ.
+                    </p>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-exclamation-triangle"></i> تحذير
+                        </div>
+                        <p>
+                            من الأخطاء الشائعة التي تؤدي إلى فشل المشاريع هو الاستثمار الأولي المبالغ فيه. إن البدء بمشروع صغير يسمح للمهندس باكتساب الخبرة اللازمة، وفهم العمليات، وتحديد المشاكل المحتملة قبل التوسع، مما يقلل بشكل كبير من المخاطر المالية.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 3.2. الأمراض والآفات في الزراعة العمودية: استراتيجيات المكافحة المتكاملة (IPM) -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-bug"></i> 3.2. الأمراض والآفات في الزراعة العمودية: استراتيجيات المكافحة المتكاملة (IPM)
+                    </h3>
+                    
+                    <p>
+                        على الرغم من أن البيئة المغلقة تقلل من احتمالية دخول الآفات والأمراض، إلا أنها لا تمنعها تمامًا. ونظرًا للكثافة العالية للنباتات، يمكن لأي إصابة أن تنتشر بسرعة كبيرة. من أكثر الآفات والأمراض شيوعًا حشرات المن والعنكبوت الأحمر، بالإضافة إلى الأمراض الفطرية مثل العفن القطني، والبياض الدقيقي، والبياض الزغبي.
+                    </p>
+                    
+                    <p>
+                        لذا، يجب على المهندس الزراعي أن يكون يقظًا ومراقبًا دائمًا، معتمدًا على المكافحة الوقائية كأول خط دفاع. تتضمن هذه الممارسات التعقيم المستمر للمعدات، والحجر الصحي للشتلات الجديدة، وتركيب حواجز وشباك على الأبواب المزدوجة لمنع دخول الحشرات.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>استراتيجية المكافحة المتكاملة للآفات (IPM)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تُعد استراتيجية المكافحة المتكاملة للآفات (IPM) نهجًا شاملاً يعتمد على عدة خطوات: المراقبة الدورية لتحديد الآفة ومدى خطورة الإصابة، تحديد الحد الحرج لبدء المكافحة، ثم اللجوء إلى الوسائل الآمنة مثل المكافحة الحيوية (استخدام الأعداء الطبيعيين للآفات) والمكافحة الميكانيكية (مثل المصائد) قبل استخدام المبيدات الكيميائية عند الضرورة القصوى.
+                                    </p>
+                                    <p>
+                                        في البيئة المغلقة، تصبح سرعة انتشار المرض أكبر بكثير، مما يجعل دور المهندس كـ "كاشف" للمشكلة في مراحلها المبكرة أمرًا حاسمًا لإنقاذ المحصول.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الجزء الرابع: التحديات والفرص -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-balance-scale"></i> الجزء الرابع: التحديات والفرص
+                </h2>
+                
+                <!-- 4.1. إيجابيات وفوائد الزراعة العمودية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-thumbs-up"></i> 4.1. إيجابيات وفوائد الزراعة العمودية
+                    </h3>
+                    
+                    <p>
+                        تقدم الزراعة العمودية العديد من المزايا التي تجعلها حلاً واعدًا:
+                    </p>
+                    
+                    <div class="stats-container">
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="card-title">زيادة الإنتاجية</div>
+                            <div class="card-content">القدرة على تحقيق غلات عالية جدًا في مساحات محدودة</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-tint-slash"></i></div>
+                            <div class="card-title">توفير الموارد</div>
+                            <div class="card-content">كفاءة لا مثيل لها في استخدام المياه والأسمدة</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-star"></i></div>
+                            <div class="card-title">جودة المنتج</div>
+                            <div class="card-content">التحكم الكامل في البيئة يؤدي إلى إنتاج محاصيل ذات جودة عالية ونكهة محسنة</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                            <div class="card-title">الحد من التأثير البيئي</div>
+                            <div class="card-content">تقليل انبعاثات الكربون المرتبطة بنقل المنتجات من المزارع التقليدية إلى المدن</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 4.2. سلبيات الزراعة العمودية وأسباب فشل المشاريع -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-thumbs-down"></i> 4.2. سلبيات الزراعة العمودية وأسباب فشل المشاريع
+                    </h3>
+                    
+                    <p>
+                        بالمقابل، تواجه الزراعة العمودية تحديات كبيرة:
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>ارتفاع التكاليف</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تُعد التكاليف الأولية للمعدات وأنظمة التحكم في المناخ باهظة، كما أن التكاليف التشغيلية (خاصة الكهرباء للإضاءة) مرتفعة. تمثل الطاقة الكهربائية الجزء الأكبر من التكاليف التشغيلية للمزارع العمودية، مما يتطلب تخطيطًا دقيقًا لضمان الجدوى الاقتصادية للمشروع.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>محدودية المحاصيل</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        لا تزال الزراعة العمودية محدودة ببعض أنواع المحاصيل، حيث يصعب زراعة المحاصيل الجذرية أو التي تتطلب مساحات كبيرة. تركز معظم المشاريع الناجحة على زراعة الخضروات الورقية والأعشاب والفراولة، بينما لا تزال محاصيل مثل الذرة والقمش والبطاطا تمثل تحديًا كبيرًا في الزراعة العمودية.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>الاعتماد على التقنية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        أي عطل في النظام (مثل انقطاع الكهرباء) قد يؤدي إلى خسارة المحصول بالكامل. تعتمد الزراعة العمودية بشكل كبير على الأنظمة الآلية والتحكم في البيئة، مما يجعلها عرضة للمشاكل التقنية التي قد تنشأ عن الأعطال الميكانيكية أو البرمجية.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-exclamation-triangle"></i> أسباب فشل المشاريع
+                        </div>
+                        <p>
+                            تُشير الخبرات العملية إلى أن العديد من المشاريع تفشل بسبب أخطاء يمكن تجنبها. أحد الأسباب الرئيسية هو التخطيط غير الكافي وعدم إجراء دراسة جدوى شاملة. كما أن الاستثمار الأولي الضخم في معدات معقدة ومكلفة قبل إثبات جدوى المشروع على نطاق صغير غالبًا ما يؤدي إلى إجهاد الموارد المالية. وأخيرًا، فإن اختيار المحاصيل الخاطئ، مثل زراعة منتجات منخفضة القيمة لا تغطي تكاليف التشغيل، يُعد سببًا مباشرًا للخسارة.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 4.3. دراسة جدوى لمشروع زراعة عمودية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-calculator"></i> 4.3. دراسة جدوى لمشروع زراعة عمودية
+                    </h3>
+                    
+                    <p>
+                        تُعد دراسة الجدوى أداة حاسمة لتقييم الجدوى الاقتصادية والمالية للمشروع. يجب أن تتضمن هذه الدراسة المكونات الرئيسية التالية:
+                    </p>
+                    
+                    <ul class="custom-list">
+                        <li><strong>التكاليف الأولية:</strong> وتشمل تجهيز المباني، وشراء الأنظمة الزراعية العمودية (رفوف، أنابيب)، وأنظمة التحكم في المناخ والإضاءة.</li>
+                        <li><strong>التكاليف التشغيلية:</strong> وتشمل الكهرباء، والماء، والأسمدة، والعمالة، والصيانة الدورية.</li>
+                        <li><strong>الإيرادات المتوقعة:</strong> وتشمل تقدير حجم الإنتاج وأسعار البيع.</li>
+                    </ul>
+                    
+                    <p>
+                        لتقديم مثال، تشير إحدى الدراسات إلى أن الاستثمار الأولي المطلوب لمشروع زراعة عمودية قد يصل إلى 1.5 مليون دولار، مع معدل عائد متوقع يبلغ 26%. ومع ذلك، يجب التنويه بأن هذه التقديرات تختلف بشكل كبير حسب حجم المشروع، والموقع، ونوع التقنية المستخدمة.
+                    </p>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> نصيحة عملية
+                        </div>
+                        <p>
+                            إن دراسة الجدوى ليست وثيقة ثابتة، بل هي أداة تخطيط حية يجب تحديثها باستمرار بناءً على البيانات اليومية لأداء النظام وكفاءة استخدام الموارد، مما يمكّن المهندس من اتخاذ قرارات مدروسة لتحسين الربحية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الجزء الخامس: الخلاصة والتوصيات -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-flag-checkered"></i> الجزء الخامس: الخلاصة والتوصيات
+                </h2>
+                
+                <!-- 5.1. أمثلة على الزراعة العمودية والنباتات الصالحة -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-globe"></i> 5.1. أمثلة على الزراعة العمودية والنباتات الصالحة
+                    </h3>
+                    
+                    <p>
+                        تُظهر العديد من المشاريع العالمية والإقليمية نجاح الزراعة العمودية. من الأمثلة البارزة The Plant Chicago و Gotham Greens في الولايات المتحدة، و Sky Greens في سنغافورة. وفي المنطقة العربية، أطلقت مصر مبادرة "مزارع المستقبل" التي حققت نجاحًا في زراعة الخضروات الورقية والأعشاب.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>قائمة بالنباتات المناسبة للزراعة العمودية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <div class="stats-container">
+                                        <div class="interactive-card">
+                                            <div class="card-title">الخضروات الورقية</div>
+                                            <div class="card-content">الخس، السبانخ، الجرجير، الكرنب</div>
+                                        </div>
+                                        
+                                        <div class="interactive-card">
+                                            <div class="card-title">الأعشاب العطرية</div>
+                                            <div class="card-content">الريحان، النعناع، البقدونس، الكزبرة</div>
+                                        </div>
+                                        
+                                        <div class="interactive-card">
+                                            <div class="card-title">الفواكه والخضروات</div>
+                                            <div class="card-content">الفراولة، الطماطم، الفلفل</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 5.2. الخلاصة والتوصيات للمهندس الزراعي -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user-graduate"></i> 5.2. الخلاصة والتوصيات للمهندس الزراعي
+                    </h3>
+                    
+                    <p>
+                        في الختام، تُعد الزراعة العمودية أكثر من مجرد تقنية؛ إنها نموذج عمل جديد يتطلب من المهندس الزراعي أن يجمع بين الخبرة الزراعية والفهم العميق للأنظمة التكنولوجية. هذا التوجه الجديد يمنحه القدرة على تحويل الممارسات الزراعية التقليدية إلى عملية هندسية دقيقة وفعالة.
+                    </p>
+                    
+                    <p>
+                        بناءً على التحليل، يُقدم التقرير التوصيات التالية للمهندس الزراعي الذي يسعى لدخول هذا المجال:
+                    </p>
+                    
+                    <div class="stats-container">
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                            <div class="card-title">البدء على نطاق صغير</div>
+                            <div class="card-content">يُعد هذا النهج الأكثر أمانًا لاكتساب الخبرة وتجنب المخاطر المالية المرتبطة بالاستثمار الضخم.</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-coins"></i></div>
+                            <div class="card-title">التركيز على المحاصيل ذات القيمة المضافة العالية</div>
+                            <div class="card-content">يجب اختيار محاصيل مثل الأعشاب والخضروات الورقية التي تتميز بطلب مرتفع وقيمة سوقية تغطي التكاليف التشغيلية.</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div class="card-title">الاستثمار في الأنظمة الفعالة</div>
+                            <div class="card-content">تُعتبر أنظمة الإضاءة LED وأنظمة التحكم في المناخ ذات الكفاءة العالية استثمارًا طويل الأجل يقلل من فواتير الطاقة ويساهم في الربحية.</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="card-title">تبني استراتيجيات المكافحة الوقائية</div>
+                            <div class="card-content">يجب على المهندس تبني نهج استباقي في مكافحة الآفات والأمراض، مع التركيز على المكافحة المتكاملة للآفات لضمان إنتاج "نظيف" وخالٍ من المبيدات.</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="card-title">إجراء دراسة جدوى شاملة ومستمرة</div>
+                            <div class="card-content">يجب التعامل مع المشروع بمنطق استثماري، وتحديث دراسة الجدوى باستمرار بناءً على الأداء الفعلي لضمان استمرارية المشروع ونجاحه.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة الاختبار -->
+        <div id="quiz-page" class="content-page">
+            <div class="content-card fade-in">
+                <h2>اختبار الزراعة العمودية</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    اختبر معرفتك في الزراعة العمودية ودور المهندس الزراعي في هذا المجال من خلال هذا الاختبار الاحترافي المكون من 20 سؤالاً متعدد الخيارات.
+                </p>
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">معلومات الاختبار:</h3>
+                    <ul class="custom-list">
+                        <li>عدد الأسئلة: 20 سؤال</li>
+                        <li>نوع الأسئلة: اختيار من متعدد</li>
+                        <li>مدة الاختبار: 5 دقائق</li>
+                        <li>يجب الإجابة على جميع الأسئلة</li>
+                    </ul>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> بدء الاختبار
+                </button>
+            </div>
+            
+            <div id="quiz-container" class="quiz-container content-card" style="display: none;">
+                <div class="quiz-header">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">05:00</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                            <span>السؤال <span id="current-question">1</span> من 20</span>
+                            <span id="progress-percentage">5%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question" id="question-text"></div>
+                    <div class="options" id="options-container"></div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn" id="prev-btn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-chevron-right"></i> السابق
+                    </button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()">
+                        التالي <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                
+                <button class="nav-btn submit-btn" id="submit-btn" onclick="submitQuiz()" style="display: none;">
+                    <i class="fas fa-paper-plane"></i> تسليم الاختبار
+                </button>
+            </div>
+            
+            <div id="results-container" class="results-container content-card" style="display: none;">
+                <div class="results-header">
+                    <h2 class="results-title">نتيجة الاختبار</h2>
+                    <div class="score" id="score"></div>
+                    <p id="score-message"></p>
+                </div>
+                
+                <div class="results-details">
+                    <div class="result-item">
+                        <div class="result-value correct" id="correct-count">0</div>
+                        <div class="result-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value incorrect" id="incorrect-count">0</div>
+                        <div class="result-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="percentage">0%</div>
+                        <div class="result-label">النسبة المئوية</div>
+                    </div>
+                </div>
+                
+                <div class="review-container">
+                    <h3 class="review-title">مراجعة الإجابات</h3>
+                    <div id="review-items"></div>
+                </div>
+                
+                <button class="nav-btn restart-btn" onclick="restartQuiz()">
+                    <i class="fas fa-redo"></i> إعادة الاختبار
+                </button>
+            </div>
+        </div>
+        
+        <!-- زر التمرير للأعلى -->
+        <div class="scroll-top" id="scroll-top" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+    </div>
+    
+    <script>
+        // بيانات الأسئلة
+        const questions = [
+            {
+                question: "ما هي الزراعة العمودية؟",
+                options: [
+                    "زراعة النباتات في الحقول المفتوحة",
+                    "ممارسة زراعة المحاصيل في طبقات مكدسة رأسيًا، غالبًا داخل بيئات مغلقة",
+                    "زراعة النباتات على أسطح المباني فقط",
+                    "نوع من الزراعة العضوية التقليدية"
+                ],
+                correctAnswer: 1,
+                explanation: "الزراعة العمودية هي ممارسة زراعة المحاصيل في طبقات مكدسة رأسيًا، غالبًا داخل بيئات مغلقة أو هياكل مصممة خصيصًا لهذا الغرض."
+            },
+            {
+                question: "ما هي نسبة توفير المياه في الزراعة العمودية مقارنة بالزراعة التقليدية؟",
+                options: [
+                    "حتى 50%",
+                    "حتى 70%",
+                    "حتى 95%",
+                    "حتى 30%"
+                ],
+                correctAnswer: 2,
+                explanation: "تشير الدراسات إلى أن الزراعة العمودية توفر ما يصل إلى 95% من المياه مقارنة بالزراعة التقليدية في الحقول المفتوحة، بفضل أنظمة التدوير المغلقة التي تمنع الهدر."
+            },
+            {
+                question: "ما هو الاختلاف الجوهري بين الزراعة العمودية والزراعة التقليدية؟",
+                options: [
+                    "نوع المحاصيل المزروعة",
+                    "استغلال المساحة (رأسية مقابل أفقية)",
+                    "الوقت اللازم للنمو",
+                    "جودة المنتج النهائي"
+                ],
+                correctAnswer: 1,
+                explanation: "الاختلاف الجوهري بين الزراعة العمودية والزراعة التقليدية هو في استغلال المساحة. فبينما تتطلب الزراعة التقليدية مساحات أفقية شاسعة، تستغل الزراعة العمودية المساحة الرأسية."
+            },
+            {
+                question: "ما هي CEA في سياق الزراعة العمودية؟",
+                options: [
+                    "جمعية المهندسين الزراعيين",
+                    "الزراعة البيئية الخاضعة للرقابة",
+                    "نظام تقييم المحاصيل",
+                    "مؤشر كفاءة الزراعة"
+                ],
+                correctAnswer: 1,
+                explanation: "CEA هي اختصار للزراعة البيئية الخاضعة للرقابة (Controlled Environment Agriculture)، وهي منهجية تعتمد على التكنولوجيا لضبط ومراقبة جميع المتغيرات البيئية المؤثرة على نمو النبات."
+            },
+            {
+                question: "ما هي الزراعة المائية (Hydroponics)؟",
+                options: [
+                    "زراعة النباتات في الماء العادي",
+                    "زراعة النباتات في محلول مائي غني بالعناصر الغذائية بدلاً من التربة",
+                    "زراعة النباتات في تربة رطبة جدًا",
+                    "نظام ري بالتنقيط التقليدي"
+                ],
+                correctAnswer: 1,
+                explanation: "الزراعة المائية هي زراعة النباتات في محلول مائي غني بالعناصر الغذائية بدلاً من التربة. في هذا النظام، تُوضع النباتات في أحواض أو أنابيب تسمح لجذورها بالوصول المباشر إلى المحلول المغذي."
+            },
+            {
+                question: "ما هو النطاق المثالي للرقم الهيدروجيني (pH) في أنظمة الزراعة المائية؟",
+                options: [
+                    "4.0 - 5.0",
+                    "5.5 - 6.8",
+                    "7.0 - 8.0",
+                    "8.0 - 9.0"
+                ],
+                correctAnswer: 1,
+                explanation: "يجب أن يتراوح مستوى الحموضة (pH) بين 5.5 و 6.8 لضمان امتصاص النبات للعناصر الغذائية بشكل مثالي في أنظمة الزراعة المائية."
+            },
+            {
+                question: "ما هي الزراعة الهوائية (Aeroponics)؟",
+                options: [
+                    "زراعة النباتات في الهواء الطلق",
+                    "زراعة النباتات حيث تُعلق جذورها في الهواء وتُرش برذاذ دقيق غني بالمغذيات",
+                    "زراعة النباتات باستخدام الهواء المضغوط",
+                    "نظام تهوية للنباتات في الصوبات"
+                ],
+                correctAnswer: 1,
+                explanation: "الزراعة الهوائية هي نظام تُعلق فيه جذور النباتات في الهواء أو بيئة ضبابية، وتُرش بشكل دوري برذاذ دقيق غني بالمغذيات."
+            },
+            {
+                question: "ما هي نسبة توفير المياه في الزراعة الهوائية مقارنة بالزراعة التقليدية؟",
+                options: [
+                    "حتى 70%",
+                    "حتى 85%",
+                    "حتى 98%",
+                    "حتى 60%"
+                ],
+                correctAnswer: 2,
+                explanation: "تتفوق الزراعة الهوائية بشكل ملحوظ في كفاءة استخدام الموارد، حيث يمكن أن تحقق توفيرًا في استهلاك المياه يصل إلى 98% مقارنة بالزراعة في التربة."
+            },
+            {
+                question: "ما هو نظام الأكوابونيك (Aquaponics)؟",
+                options: [
+                    "نظام لتربية الأسماك فقط",
+                    "نظام تكافلي يدمج بين تربية الأحياء المائية والزراعة المائية",
+                    "نظام لزراعة النباتات المائية فقط",
+                    "نظام تصفية مياه الصرف الصحي"
+                ],
+                correctAnswer: 1,
+                explanation: "الأكوابونيك هو نظام تكافلي يدمج بين تربية الأحياء المائية (استزراع الأسماك) والزراعة المائية في بيئة مغلقة. تُستخدم فضلات الأسماك الغنية بالنيتروجين كسماد طبيعي للنباتات، وفي المقابل، تقوم النباتات بتصفية وتنقية المياه للأسماك."
+            },
+            {
+                question: "لماذا يعتبر سمك السلور خيارًا ممتازًا لأنظمة الأكوابونيك؟",
+                options: [
+                    "لأنه أرخص الأسماك",
+                    "بسبب قدرته العالية على التكيف، ونموه السريع، وقدرته على تحمل نطاق واسع من درجات حرارة المياه",
+                    "لأنه لا يحتاج إلى طعام",
+                    "لأنه ينتج فضلات أقل"
+                ],
+                correctAnswer: 1,
+                explanation: "يُعتبر سمك السلور خيارًا ممتازًا لأنظمة الأكوابونيك نظرًا لقدرته العالية على التكيف، ونموه السريع، وقدرته على تحمل نطاق واسع من درجات حرارة المياه."
+            },
+            {
+                question: "ما هي أهم مكونات الزراعة البيئية الخاضعة للرقابة (CEA)؟",
+                options: [
+                    "التربة والمياه فقط",
+                    "درجة الحرارة، الرطوبة، مستويات ثاني أكسيد الكربون، والإضاءة",
+                    "الأسمدة والمبيدات فقط",
+                    "العمالة والمعدات فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "تعتبر الزراعة البيئية الخاضعة للرقابة منهجية تعتمد على التكنولوجيا لضبط ومراقبة جميع المتغيرات البيئية المؤثرة على نمو النبات، مثل درجة الحرارة، الرطوبة، مستويات ثاني أكسيد الكربون، والإضاءة."
+            },
+            {
+                question: "لماذا تُعتبر مصابيح LED الخيار الأمثل للزراعة العمودية؟",
+                options: [
+                    "لأنها الأرخص سعراً",
+                    "لكفاءتها العالية في استخدام الطاقة، وعمرها الطويل، وانبعاثها الحراري المنخفض",
+                    "لأنها تنتج ضوءًا أبيض فقط",
+                    "لأنها لا تحتاج إلى صيانة"
+                ],
+                correctAnswer: 1,
+                explanation: "تُعتبر مصابيح LED الخيار الأمثل للزراعة العمودية لكفاءتها العالية في استخدام الطاقة، وعمرها الطويل، وانبعاثها الحراري المنخفض. كما يمكن تخصيص طيفها الضوئي ليتناسب مع احتياجات كل نبات ومرحلة نمو."
+            },
+            {
+                question: "ما هو الطيف الضوئي المستخدم لتعزيز النمو الخضري في النباتات؟",
+                options: [
+                    "الطيف الأحمر",
+                    "الطيف الأزرق",
+                    "الطيف الأخضر",
+                    "الطيف الأصفر"
+                ],
+                correctAnswer: 1,
+                explanation: "يُستخدم الطيف الأزرق لتعزيز النمو الخضري في النباتات، بينما يُستخدم الطيف الأحمر لتحفيز الإزهار وتكوين الثمار."
+            },
+            {
+                question: "ما هو الخطأ الشائع الذي يؤدي إلى فشل مشاريع الزراعة العمودية؟",
+                options: [
+                    "الاستثمار الأولي المبالغ فيه",
+                    "عدم استخدام الأسمدة الكيميائية",
+                    "الزراعة في المناطق الريفية فقط",
+                    "استخدام أنظمة الري التقليدية"
+                ],
+                correctAnswer: 0,
+                explanation: "من الأخطاء الشائعة التي تؤدي إلى فشل المشاريع هو الاستثمار الأولي المبالغ فيه. إن البدء بمشروع صغير يسمح للمهندس باكتساب الخبرة اللازمة، وفهم العمليات، وتحديد المشاكل المحتملة قبل التوسع."
+            },
+            {
+                question: "ما هي استراتيجية المكافحة المتكاملة للآفات (IPM)؟",
+                options: [
+                    "استخدام المبيدات الكيميائية فقط",
+                    "نهج شامل يعتمد على المراقبة الدورية وتحديد الحد الحرج للبدء بالمكافحة، مع تفضيل الوسائل الآمنة",
+                    "إزالة الآفات يدويًا فقط",
+                    "تجنب أي شكل من أشكال المكافحة"
+                ],
+                correctAnswer: 1,
+                explanation: "تُعد استراتيجية المكافحة المتكاملة للآفات (IPM) نهجًا شاملاً يعتمد على عدة خطوات: المراقبة الدورية لتحديد الآفة ومدى خطورة الإصابة، تحديد الحد الحرج لبدء المكافحة، ثم اللجوء إلى الوسائل الآمنة مثل المكافحة الحيوية والميكانيكية قبل استخدام المبيدات الكيميائية عند الضرورة القصوى."
+            },
+            {
+                question: "ما هي أكبر تحدٍ تواجهه الزراعة العمودية؟",
+                options: [
+                    "نوعية التربة",
+                    "ارتفاع التكاليف الأولية والتشغيلية (خاصة الطاقة)",
+                    "نقص المياه",
+                    "قلة الطلب على المنتجات"
+                ],
+                correctAnswer: 1,
+                explanation: "تُعد التكاليف الأولية للمعدات وأنظمة التحكم في المناخ باهظة، كما أن التكاليف التشغيلية (خاصة الكهرباء للإضاءة) مرتفعة. تمثل الطاقة الكهربائية الجزء الأكبر من التكاليف التشغيلية للمزارع العمودية."
+            },
+            {
+                question: "ما هي المحاصيل الأنسب للزراعة العمودية؟",
+                options: [
+                    "المحاصيل الجذرية مثل البطاطس والجزر",
+                    "الحبوب مثل القمح والذرة",
+                    "الخضروات الورقية والأعشاب العطرية والفراولة",
+                    "الأشجار المثمرة"
+                ],
+                correctAnswer: 2,
+                explanation: "تتركز معظم مشاريع الزراعة العمودية الناجحة على زراعة الخضروات الورقية (مثل الخس والسبانخ) والأعشاب العطرية (مثل الريحان والنعناع) والفراولة، بينما لا تزال محاصيل مثل الجذور والحبوب تمثل تحديًا كبيرًا."
+            },
+            {
+                question: "ما هو الاستثمار الأولي التقريبي لمشروع زراعة عمودية متوسط الحجم؟",
+                options: [
+                    "10,000 - 50,000 دولار",
+                    "1.5 مليون دولار",
+                    "100,000 - 500,000 دولار",
+                    "10 ملايين دولار"
+                ],
+                correctAnswer: 1,
+                explanation: "تشير إحدى الدراسات إلى أن الاستثمار الأولي المطلوب لمشروع زراعة عمودية قد يصل إلى 1.5 مليون دولار، مع معدل عائد متوقع يبلغ 26%. ومع ذلك، تختلف هذه التقديرات بشكل كبير حسب حجم المشروع والموقع ونوع التقنية المستخدمة."
+            },
+            {
+                question: "ما هو معدل العائد المتوقع لمشاريع الزراعة العمودية الناجحة؟",
+                options: [
+                    "5%",
+                    "26%",
+                    "50%",
+                    "100%"
+                ],
+                correctAnswer: 1,
+                explanation: "تشير إحدى الدراسات إلى أن معدل العائد المتوقع لمشاريع الزراعة العمودية الناجحة يبلغ حوالي 26%، ولكن هذا الرقم يعتمد بشكل كبير على كفاءة التشغيل ونوع المحاصيل المزروعة."
+            },
+            {
+                question: "ما هي التوصية الأهم للمهندس الزراعي الراغب في دخول مجال الزراعة العمودية؟",
+                options: [
+                    "البدء بمشروع كبير على الفور",
+                    "البدء على نطاق صغير لاكتساب الخبرة وتجنب المخاطر المالية",
+                    "التركيز على زراعة المحاصيل التقليدية مثل القمح",
+                    "تجنب استخدام التكنولوجيا الحديثة"
+                ],
+                correctAnswer: 1,
+                explanation: "يُعد البدء على نطاق صغير التوصية الأهم للمهندس الزراعي الراغب في دخول مجال الزراعة العمودية. يُعد هذا النهج الأكثر أمانًا لاكتساب الخبرة وتجنب المخاطر المالية المرتبطة بالاستثمار الضخم."
+            },
+            {
+                question: "كيف يختلف دور المهندس الزراعي في الزراعة العمودية عن دوره في الزراعة التقليدية؟",
+                options: [
+                    "لا يوجد فرق في الدور",
+                    "يصبح المهندس 'مهندس أنظمة' يتحكم بشكل دقيق في كل متغير حيوي يؤثر على نمو النبات",
+                    "يصبح دوره مقتصرًا على مراقبة الظروف الطبيعية فقط",
+                    "يقل اعتماده على التكنولوجيا والبيانات"
+                ],
+                correctAnswer: 1,
+                explanation: "في الزراعة العمودية، يصبح المهندس 'مهندس أنظمة' يتحكم بشكل دقيق في كل متغير حيوي يؤثر على نمو النبات. هذا التحول الجذري يمنحه سيطرة غير مسبوقة على العملية الإنتاجية، مما يزيد من فرص نجاح المحصول ويقلل من المخاطر المرتبطة بالعوامل الخارجية."
+            }
+        ];
+        
+        // متغيرات الحالة
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let timer;
+        let timeRemaining = 300; // 5 دقائق بالثواني
+        
+        // إعداد الخلفية ثلاثية الأبعاد
+        function init3DBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0xf5f9f5, 1);
+            
+            // إنشاء أوراق شجر عائمة
+            const leaves = [];
+            const leafGeometry = new THREE.SphereGeometry(0.5, 6, 6);
+            
+            for (let i = 0; i < 50; i++) {
+                const leafMaterial = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color(Math.random() * 0.2 + 0.4, Math.random() * 0.4 + 0.5, 0.2),
+                    transparent: true,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+                
+                const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                leaf.position.x = Math.random() * 100 - 50;
+                leaf.position.y = Math.random() * 100 - 50;
+                leaf.position.z = Math.random() * 30 - 15;
+                
+                leaf.rotation.x = Math.random() * Math.PI;
+                leaf.rotation.y = Math.random() * Math.PI;
+                
+                leaf.userData = {
+                    rotationSpeed: Math.random() * 0.01 + 0.005,
+                    floatSpeed: Math.random() * 0.01 + 0.005,
+                    floatRange: Math.random() * 2 + 1
+                };
+                
+                leaves.push(leaf);
+                scene.add(leaf);
+            }
+            
+            camera.position.z = 30;
+            
+            // حركة الأوراق
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                leaves.forEach(leaf => {
+                    leaf.rotation.x += leaf.userData.rotationSpeed;
+                    leaf.rotation.y += leaf.userData.rotationSpeed;
+                    leaf.position.y += Math.sin(Date.now() * leaf.userData.floatSpeed) * 0.01;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // التعامل مع تغيير حجم الشاشة
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // عرض الصفحة المحددة
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            const pages = document.querySelectorAll('.content-page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إزالة النشط من جميع أزرار التنقل
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // عرض الصفحة المحددة
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // تفعيل زر التنقل المحدد
+            event.target.classList.add('active');
+            
+            // التمرير إلى الأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // إذا كانت صفحة المحتوى، قم بتهيئة الرسم البياني
+            if (pageId === 'home') {
+                initVerticalFarmingChart();
+            }
+        }
+        
+        // عرض قسم معين في صفحة المحتوى
+        function showSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+            
+            // إضافة تأثير تمييز للقسم
+            section.style.transition = 'all 0.5s ease';
+            section.style.transform = 'scale(1.02)';
+            section.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.2)';
+            
+            setTimeout(() => {
+                section.style.transform = 'scale(1)';
+                section.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }, 1000);
+        }
+        
+        // تبديل الأكورديون
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const icon = header.querySelector('.accordion-icon');
+            
+            // إغلاق جميع العناصر الأخرى
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(accItem => {
+                if (accItem !== item) {
+                    accItem.classList.remove('active');
+                    accItem.querySelector('.accordion-content').style.maxHeight = '0';
+                }
+            });
+            
+            // تبديل العنصر الحالي
+            item.classList.toggle('active');
+            
+            if (item.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = '0';
+            }
+        }
+        
+        // تهيئة رسم بياني للزراعة العمودية
+        function initVerticalFarmingChart() {
+            const ctx = document.getElementById('verticalFarmingChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['الزراعة التقليدية', 'الزراعة المائية', 'الزراعة الهوائية', 'الأكوابونيك'],
+                    datasets: [{
+                        label: 'كفاءة استخدام المياه (%)',
+                        data: [10, 70, 95, 90],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'مقارنة كفاءة استخدام المياه بين أنظمة الزراعة المختلفة',
+                            font: {
+                                size: 16,
+                                family: "'Tajawal', sans-serif"
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // بدء الاختبار
+        function startQuiz() {
+            // إخفاء معلومات الاختبار وعرض حاوية الاختبار
+            document.querySelector('#quiz-page > .content-card').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            
+            // تهيئة إجابات المستخدم
+            userAnswers = new Array(questions.length).fill(null);
+            
+            // عرض السؤال الأول
+            showQuestion();
+            
+            // بدء المؤقت
+            startTimer();
+        }
+        
+        // بدء المؤقت
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timer);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+        
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // عرض السؤال الحالي
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            
+            // تحديث شريط التقدم
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            document.getElementById('progress-percentage').textContent = `${Math.round(progress)}%`;
+            
+            // عرض الخيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div>${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // تحديث أزرار التنقل
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').style.display = currentQuestion === questions.length - 1 ? 'none' : 'flex';
+            document.getElementById('submit-btn').style.display = currentQuestion === questions.length - 1 ? 'block' : 'none';
+        }
+        
+        // اختيار إجابة
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            
+            // تحديث واجهة المستخدم
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                if (i === index) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+        
+        // الانتقال للسؤال التالي
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+        
+        // العودة للسؤال السابق
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+        
+        // تسليم الاختبار
+        function submitQuiz() {
+            // التحقق من أن جميع الأسئلة تمت الإجابة عليها
+            if (userAnswers.includes(null)) {
+                Swal.fire({
+                    title: 'تنبيه',
+                    text: 'يجب الإجابة على جميع الأسئلة قبل تسليم الاختبار',
+                    icon: 'warning',
+                    confirmButtonText: 'موافق',
+                    confirmButtonColor: '#2e7d32'
+                });
+                return;
+            }
+            
+            // إيقاف المؤقت
+            clearInterval(timer);
+            
+            // حساب النتائج
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            const incorrectCount = questions.length - correctCount;
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            
+            // عرض صفحة النتائج
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('results-container').style.display = 'block';
+            
+            // عرض النتائج
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = `${correctCount}/${questions.length}`;
+            scoreElement.className = percentage >= 60 ? 'score pass' : 'score fail';
+            
+            document.getElementById('score-message').textContent = 
+                percentage >= 60 ? 'تهانينا! لقد نجحت في الاختبار' : 'للأسف! لم تنجح في الاختبار، حاول مرة أخرى';
+            
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            // عرض مراجعة الإجابات
+            const reviewContainer = document.getElementById('review-items');
+            reviewContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const isCorrect = userAnswers[index] === question.correctAnswer;
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                let optionsHtml = '';
+                question.options.forEach((option, i) => {
+                    let optionClass = '';
+                    if (i === question.correctAnswer) {
+                        optionClass = 'correct-answer';
+                    } else if (i === userAnswers[index] && !isCorrect) {
+                        optionClass = 'user-answer';
+                    }
+                    
+                    optionsHtml += `
+                        <div class="review-option ${optionClass}">
+                            ${String.fromCharCode(65 + i)}. ${option}
+                        </div>
+                    `;
+                });
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">
+                        ${index + 1}. ${question.question}
+                    </div>
+                    <div class="review-options">
+                        ${optionsHtml}
+                    </div>
+                    <div class="review-explanation">
+                        <strong>الشرح:</strong> ${question.explanation}
+                    </div>
+                `;
+                
+                reviewContainer.appendChild(reviewItem);
+            });
+        }
+        
+        // إعادة الاختبار
+        function restartQuiz() {
+            // إعادة تعيين المتغيرات
+            currentQuestion = 0;
+            userAnswers = [];
+            timeRemaining = 300;
+            
+            // إخفاء صفحة النتائج وعرض معلومات الاختبار
+            document.getElementById('results-container').style.display = 'none';
+            document.querySelector('#quiz-page > .content-card').style.display = 'block';
+            document.getElementById('quiz-container').style.display = 'none';
+        }
+        
+        // التمرير إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // إظهار/إخفاء زر التمرير للأعلى
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollButton = document.getElementById('scroll-top');
+            
+            if (scrollTop > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+        
+        // تهيئة الصفحة
+        window.onload = function() {
+            init3DBackground();
+            initVerticalFarmingChart();
+        };
+    </script>
+</body>
+</html>
